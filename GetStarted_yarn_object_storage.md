@@ -85,6 +85,7 @@ HADOOP_ROOT_LOGGER=DEBUG,console hadoop fs -ls swift://testcontainer.chameleoncl
 
 8) Rebuild CaffeOnSpark with added dependency.
 ```
+sudo apt-get install maven
 cp $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/pom.xml $CAFFE_ON_SPARK/caffe-grid/
 pushd ${CAFFE_ON_SPARK}
 make build
