@@ -1,8 +1,23 @@
 # Integrating Object Storage nodes like OpenStack Swift and Amazon AWS S3 with CaffeOnSpark
 
->Inorder to use datasets stored in Object Storage nodes in CaffeOnSpark, we need to reconfigure both Hadoop, Spark and CaffeOnSpark. The following steps should result in a working environment which can fetch datasets stored in Swift or S3 while training automatically.
+GetStarted_yarn wiki focuses on using datasets stored in HDFS. 
+
+Inorder to use datasets stored on Object Storage nodes like Amazon S3 or OpenStack Swift in CaffeOnSpark, we need to reconfigure both Hadoop, Spark and CaffeOnSpark. 
+
+What we expect is to fetch datasets stored in cloud object storage nodes during training without the user having to download files from them every time before training. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. An implementation using Spark DataFrames will be added in future which will mitigate these issues.
+
+Cloud Object storage nodes differ from a traditional file systems. Files should be uploaded into `Containers` which will host the files as `objects`. Hence, if we want to host `mnist_train_lmdb` and `mnist_test_lmdb` files in a cloud object storage node, we need to first create a container, say named MNISTlmdb, and upload both the folders to the container. These folders will be objects of the container.
+
+We can access the objects by using this format:  
+`swift://<container-name>.PROVIDER/<object-name>`
+`swift://MNISTlmdb.chameleoncloud/mnist_train_lmdb`
+
+This will allow one to use files in the cloud rather than downloading them locally before training.
+
+The following steps should result in a working environment which can fetch datasets stored in Swift or S3 while training automatically. For simplicity, the wiki is separated into sections.
 
 
+### SECTION I: Setup CaffeOnSpark files.
 1) Clone CaffeOnSpark code.
 ```
 git clone https://github.com/yahoo/CaffeOnSpark.git --recursive
@@ -20,10 +35,11 @@ popd
 ```
 Uncomment settings as needed:
 ```
-CPU_ONLY := 1  #if you havce CPU
+CPU_ONLY := 1  #if you have CPU
 USE_CUDNN := 1 #if you want to use CUDNN
 ```  
 
+### Section II: Setup Hadoop and Spark.
 4) Update to Hadoop version 2.7.1 and Spark version 2.0.1. Update Hadoop Classpath to include `hadoop-openstack-2.7.1.jar` file.
 ```
 $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/local-setup-hadoop.sh
@@ -58,6 +74,7 @@ Use the Spark Documentation mentioned below as an added reference. Also, please 
 sudo cp $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/core-site.xml $SPARK_HOME/conf/
 ```  
 
+### SECTION III: Test OpenStack Swift integration with Hadoop and Spark
 7) Test Hadoop and Swift integration with OpenStack Swift.
 Assuming that there is an object named `imagenet_label.txt` in a container called `testcontainer` and the PROVIDER name is set as `chameleoncloud`, do the following to check the working of hadoop and spark.
 ```
@@ -82,11 +99,10 @@ HADOOP_ROOT_LOGGER=DEBUG,console hadoop fs -ls swift://testcontainer.chameleoncl
 ```
 > Please ask a question in the CaffeOnSpark Google Group rather than raising an issue in GitHub. Above steps are enough to get OpenStack Swift configured with both Hadoop and Spark. Further issues will be dependent on users system config, correctness of OpenStack user parameters in core-site.xml etc.
 
-
+### SECTION IV: Build CaffeOnSpark.
 8) Rebuild CaffeOnSpark with added dependency.
 ```
 sudo apt-get install maven
-cp $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/pom.xml $CAFFE_ON_SPARK/caffe-grid/
 pushd ${CAFFE_ON_SPARK}
 make build
 popd
@@ -100,6 +116,7 @@ ${HADOOP_HOME}/bin/hdfs namenode -format
 ${HADOOP_HOME}/sbin/start-dfs.sh
 ${HADOOP_HOME}/sbin/start-yarn.sh
 ```
+### Section V: Test CaffeOnSpark.
 
 10) Adjust `${CAFFE_ON_SPARK}/data/lenet_memory_solver.prototxt` 
 ```
