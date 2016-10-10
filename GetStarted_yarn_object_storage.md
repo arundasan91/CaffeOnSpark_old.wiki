@@ -4,7 +4,7 @@ GetStarted_yarn wiki focuses on using datasets stored in HDFS.
 
 Inorder to use datasets stored on Object Storage nodes like Amazon S3 or OpenStack Swift in CaffeOnSpark, we need to reconfigure both Hadoop, Spark and CaffeOnSpark. 
 
-What we expect is to fetch datasets stored in cloud object storage nodes during training without the user having to download files from them every time before training. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. An implementation using Spark DataFrames will be added in future which will mitigate these issues.
+What we expect is to fetch datasets stored in cloud object storage nodes during training without the user having to setup files locally or downloading files from internet using scripts every time in a new machine before training. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. An implementation using Spark DataFrames will be added in future which will mitigate these issues.
 
 Cloud Object storage nodes differ from a traditional file systems. Files should be uploaded into `Containers` which will host the files as `objects`. Hence, if we want to host `mnist_train_lmdb` and `mnist_test_lmdb` files in a cloud object storage node, we need to first create a container, say named MNISTlmdb, and upload both the folders to the container. These folders will be objects of the container.
 
