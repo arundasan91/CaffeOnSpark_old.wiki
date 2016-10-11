@@ -2,9 +2,11 @@
 
 GetStarted_yarn wiki focuses on using datasets stored in HDFS. 
 
-Inorder to use datasets stored on Object Storage nodes like Amazon S3 or OpenStack Swift in CaffeOnSpark, we need to reconfigure both Hadoop, Spark and CaffeOnSpark. 
+* This new guide is modified from the GetStarted_yarn so that data sources stored in object storage nodes such as OpenStack Swift could be directly accessed.
+* Data sources in OpenStack Swift is accessed via swift://container.PROVIDER/path. See https://spark.apache.org/docs/1.5.1/storage-openstack-swift.html as a reference.
+* Inorder to use datasets stored on Object Storage nodes like Amazon S3 or OpenStack Swift in CaffeOnSpark, we need to reconfigure both Hadoop, Spark and CaffeOnSpark. 
 
-What we expect is to fetch datasets stored in cloud object storage nodes during training without the user having to setup files locally or downloading files from internet using scripts every time in a new machine before training. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. An implementation using Spark DataFrames will be added in future which will mitigate these issues.
+What we expect is to fetch datasets stored in cloud object storage nodes during training. This can eliminate the need of storing files locally, downloading and setting up dataset in each new machine. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. An implementation using Spark DataFrames will be added in future which will mitigate these issues.
 
 Cloud Object storage nodes differ from a traditional file systems. Files should be uploaded into `Containers` which will host the files as `objects`. Hence, if we want to host `mnist_train_lmdb` and `mnist_test_lmdb` files in a cloud object storage node, we need to first create a container, say named MNISTlmdb, and upload both the folders to the container. These folders will be objects of the container.
 
@@ -12,9 +14,7 @@ We can access the objects by using this format:
 `swift://<container-name>.PROVIDER/<object-name>`
 `swift://MNISTlmdb.chameleoncloud/mnist_train_lmdb`
 
-This will allow one to use files in the cloud rather than downloading them locally before training.
-
-The following steps should result in a working environment which can fetch datasets stored in Swift or S3 while training automatically. For simplicity, the wiki is separated into sections.
+The following steps should result in a working environment which can fetch datasets stored in Swift or S3 while training automatically. For simplicity, the wiki is separated into sections. The majority of the wiki's content is the same as GetStarted_yarn wiki, with two enhanced sections, Sections II and III. Section II installs Hadoop 2.7.1 and Spark 2.0.0 and adds necessary jar files into hadoop classpath. Section III tests OpenStack Swift integration with Hadoop and Spark before building CaffeOnSpark.
 
 
 ### SECTION I: Setup CaffeOnSpark files.
@@ -40,14 +40,14 @@ USE_CUDNN := 1 #if you want to use CUDNN
 ```  
 
 ### Section II: Setup Hadoop and Spark.
-4) Update to Hadoop version 2.7.1 and Spark version 2.0.1. Update Hadoop Classpath to include `hadoop-openstack-2.7.1.jar` file.
+4) Update to Hadoop version 2.7.1 and Spark version 2.0.0. Update Hadoop Classpath to include `hadoop-openstack-2.7.1.jar` file.
 ```
 $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/local-setup-hadoop.sh
 export HADOOP_HOME=$(pwd)/hadoop-2.7.1
 export YARN_CONF_DIR=${HADOOP_HOME}/etc/hadoop
 export HADOOP_CLASSPATH=${HADOOP_HOME}/share/hadoop/tools/lib/*
 $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/local-setup-spark.sh
-export SPARK_HOME=$(pwd)/spark-2.0.1-bin-hadoop2.7
+export SPARK_HOME=$(pwd)/spark-2.0.0-bin-hadoop2.7
 ```  
 If you cannot ssh to localhost without a passphrase, execute the following commands:
 ```
