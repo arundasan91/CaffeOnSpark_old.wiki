@@ -1,12 +1,11 @@
 # Integrating Object Storage nodes like OpenStack Swift and Amazon AWS S3 with CaffeOnSpark
-
-GetStarted_yarn wiki focuses on using datasets stored in HDFS. 
+ 
 
 * This new guide is modified from the GetStarted_yarn so that data sources stored in object storage nodes such as OpenStack Swift could be directly accessed.
 * Data sources in OpenStack Swift is accessed via swift://container.PROVIDER/path. See https://spark.apache.org/docs/1.5.1/storage-openstack-swift.html as a reference.
 * Inorder to use datasets stored on Object Storage nodes like Amazon S3 or OpenStack Swift in CaffeOnSpark, we need to reconfigure both Hadoop, Spark and CaffeOnSpark. 
 
-What we expect is to fetch datasets stored in cloud object storage nodes during training. This can eliminate the need of storing files locally, downloading and setting up dataset in each new machine. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. An implementation using Spark DataFrames will be added in future which will mitigate these issues.
+What we expect is to fetch datasets stored in cloud object storage nodes during training. This can eliminate the need of storing files locally, downloading and setting up dataset in each new machine. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. Please look into Spark Dataframes for large datasets.
 
 Cloud Object storage nodes differ from a traditional file systems. Files should be uploaded into `Containers` which will host the files as `objects`. Hence, if we want to host `mnist_train_lmdb` and `mnist_test_lmdb` files in a cloud object storage node, we need to first create a container, say named MNISTlmdb, and upload both the folders to the container. These folders will be objects of the container.
 
@@ -69,9 +68,9 @@ Use the Spark Documentation mentioned below as an added reference. Also, please 
 
 >Hint: In core-site.xml, PROVIDER can be any name.  
 
-6) Copy the `core-site.xml` file from hadoop to Spark's config folder `$SPARK_HOME/conf/`.
+6) Copy the `core-site.xml` file from Hadoop to Spark's config folder `$SPARK_HOME/conf/`.
 ```
-sudo cp $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/core-site.xml $SPARK_HOME/conf/
+sudo cp $HADOOP_HOME/etc/hadoop/core-site.xml $SPARK_HOME/conf/
 ```  
 
 ### SECTION III: Test OpenStack Swift integration with Hadoop and Spark
@@ -104,7 +103,7 @@ HADOOP_ROOT_LOGGER=DEBUG,console hadoop fs -ls swift://testcontainer.chameleoncl
 ```
 sudo apt-get install maven
 pushd ${CAFFE_ON_SPARK}
-make build object_storage=1
+make build
 popd
 export LD_LIBRARY_PATH=${CAFFE_ON_SPARK}/caffe-public/distribute/lib:${CAFFE_ON_SPARK}/caffe-distri/distribute/lib
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/usr/local/cuda-7.0/lib64:/usr/local/mkl/lib/intel64/
