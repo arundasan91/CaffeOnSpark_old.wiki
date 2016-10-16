@@ -3,7 +3,7 @@
 * This new guide assumes that you have successfully built CaffeOnSpark by referring [GetStarted_yarn](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_yarn) guide (upto Step 4).
 * Inorder to use datasets stored on Object Storage nodes like Amazon S3 or OpenStack Swift in CaffeOnSpark, we need to reconfigure both Hadoop, Spark and CaffeOnSpark. 
 
-What we expect is to fetch datasets stored in cloud object storage nodes during training. This can eliminate the need of storing files locally, downloading and setting up dataset in each new machine. Please note that the current implementation still uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. Please look into Spark Dataframes for large datasets.
+What we expect is to fetch datasets stored in cloud object storage nodes during training. This can eliminate the need of storing files locally, downloading and setting up dataset in each new machine. Please note that the current implementation  uses `lmdb` datasets. Since `lmdb` is not a distributed dataset, the implementation should be limited to small and medium size datasets. Please look into Spark Dataframes for large datasets. [GetStarted_EC2](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_EC2) covers how to convert `lmdb` to `dataframe`.
 
 Cloud Object storage nodes differ from a traditional file systems. Files should be uploaded into `Containers` which will host the files as `objects`. Hence, if we want to host `mnist_train_lmdb` and `mnist_test_lmdb` files in a cloud object storage node, we need to first create a container, say named MNISTlmdb, and upload both the folders to the container. These folders will be objects of the container. 
 
