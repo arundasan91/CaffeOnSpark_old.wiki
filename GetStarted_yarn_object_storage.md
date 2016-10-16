@@ -1,7 +1,7 @@
 ## Integrating Object Storage nodes such as OpenStack Swift and Amazon AWS S3 with CaffeOnSpark
  
-* This new guide assumes that you have successfully built CaffeOnSpark by referring [GetStarted_yarn](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_yarn) guide (upto Step 4).
-* In order to use datasets stored on Object Storage nodes like Amazon S3 or OpenStack Swift in CaffeOnSpark, we need to reconfigure both Hadoop and Spark with required credentials like Auth URL, username, password, region etc in `core-site.xml` file in Hadoop and Spark. This version of wiki focuses on OpenStack Swift.    
+* This guide assumes that you have successfully built CaffeOnSpark by referring [GetStarted_yarn](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_yarn) guide (upto Step 4).
+* In order to use datasets stored in online cloud Object Storage nodes such as Amazon S3 or OpenStack Swift real-time during training, we need to reconfigure both Hadoop and Spark with required credentials like Auth URL, username, password, region etc in `core-site.xml` file. There are separate configurations for both Swift and S3. This version of the wiki focuses on OpenStack Swift.    
 
 Cloud Object storage nodes differ from a traditional file systems. Once the dataset is uploaded to Swift, one can then access the dataset stored in OpenStack Swift by using this format:  
 `swift://<container-name>.PROVIDER/path`    for example,
@@ -28,7 +28,7 @@ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
 chmod 0600 ~/.ssh/authorized_keys
 ```
 
-### Section II: Configure Hadoop, Spark with OpenStack Swift.
+### Section II: Configure Hadoop and Spark with OpenStack Swift.
 1) Copy new configuration template and update `$HADOOP_HOME/etc/hadoop/core-site.xml`.  
 ```
 sudo cp $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/core-site.xml $HADOOP_HOME/etc/hadoop/
