@@ -6,10 +6,7 @@
  
 For this, we need to reconfigure both Hadoop and Spark with OpenStack credentials like `auth URL`, `username`, `password`, `region` etc in `core-site.xml` file.
 
-Cloud Object storage nodes differ from a traditional file systems. Once the dataset is uploaded to Swift, one can then access the stored dataset by using this format:  
-`swift://<container-name>.PROVIDER/path`    
-for example,    
-`swift://MNISTlmdb.chameleoncloud/mnist_train_lmdb`    
+Cloud Object storage nodes differ from a traditional file systems. Once the dataset is uploaded to Swift, one can then access the stored dataset by using this format:  `swift://<container-name>.PROVIDER/path` (for example,  `swift://MNISTlmdb.chameleoncloud/mnist_train_lmdb`).    
 
 For simplicity, the wiki is separated into sections. Section I installs Hadoop 2.7.1, Spark 2.0.0 and adds necessary jar files into hadoop classpath. Section II configures Hadoop and Spark with OpenStack credentials. Finally in Section III we will use the [GetStarted_yarn](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_yarn) guide to start a yarn cluster to train a model in CaffeOnSpark using data stored in Swift.
 
