@@ -1,18 +1,15 @@
-## Integrating Object Storage nodes such as OpenStack Swift and Amazon AWS S3 with CaffeOnSpark
+## Integrating Object Storage nodes such as OpenStack Swift with CaffeOnSpark
  
-* This guide assumes that you have successfully built CaffeOnSpark by referring [GetStarted_yarn](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_yarn) guide (upto Step 4).   
+* This guide assumes that you have successfully built CaffeOnSpark by referring [GetStarted_yarn](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_yarn) guide (up-to Step 4).   
 
-**AIM**: To use datasets stored in online cloud Object Storage nodes such as Amazon S3 or OpenStack Swift during training.    
+**OBJECTIVE**: To use datasets stored in online cloud object storage such as [OpenStack Swift](https://wiki.openstack.org/wiki/Swift) during training instead of using data stored locally.    
  
-For this, we need to reconfigure both Hadoop and Spark with required credentials like `auth URL`, `username`, `password`, `region` etc of the cloud service in `core-site.xml` file. There are separate configurations for both Swift and S3. This version of the wiki focuses on OpenStack Swift.
-    
+For this, we need to reconfigure both Hadoop and Spark with OpenStack credentials like `auth URL`, `username`, `password`, `region` etc in `core-site.xml` file.
 
 Cloud Object storage nodes differ from a traditional file systems. Once the dataset is uploaded to Swift, one can then access the stored dataset by using this format:  
 `swift://<container-name>.PROVIDER/path`    
 for example,    
 `swift://MNISTlmdb.chameleoncloud/mnist_train_lmdb`    
-
-Please refer [https://spark.apache.org/docs/1.5.1/storage-openstack-swift.html](https://spark.apache.org/docs/1.5.1/storage-openstack-swift.html) and [http://docs.openstack.org/developer/sahara/userdoc/hadoop-swift.html](http://docs.openstack.org/developer/sahara/userdoc/hadoop-swift.html) for more information.
 
 For simplicity, the wiki is separated into sections. Section I installs Hadoop 2.7.1, Spark 2.0.0 and adds necessary jar files into hadoop classpath. Section II configures Hadoop and Spark with OpenStack credentials. Finally in Section III we will use the [GetStarted_yarn](https://github.com/yahoo/CaffeOnSpark/wiki/GetStarted_yarn) guide to start a yarn cluster to train a model in CaffeOnSpark using data stored in Swift.
 
@@ -38,7 +35,7 @@ chmod 0600 ~/.ssh/authorized_keys
 ```
 sudo cp $CAFFE_ON_SPARK/scripts/scripts_object_storage/openstack_swift/core-site.xml.template $HADOOP_HOME/etc/hadoop/
 ```
-Edit the `core-site.xml.template` file. All properties starting with `fs.swift` like `AUTH URL`, `USERNAME` etc mentioned in `$HADOOP_HOME/etc/hadoop/core-site.xml.template` must be updated. `PROVIDER` name should be changed to any custom, preferred name. Refer the [Spark Documentation](http://spark.apache.org/docs/latest/storage-openstack-swift.html) for more info.    
+Edit the `core-site.xml.template` file. All properties starting with `fs.swift` like `AUTH URL`, `USERNAME` etc mentioned in `$HADOOP_HOME/etc/hadoop/core-site.xml.template` must be updated. `PROVIDER` name should be changed to any custom, preferred name. Please refer [Spark Documentation](https://spark.apache.org/docs/1.5.1/storage-openstack-swift.html) and [OpenStack Documentation](http://docs.openstack.org/developer/sahara/userdoc/hadoop-swift.html) for more information.    
 
 Rename `core-site.xml.template` to `core-site.xml`.
 ```
